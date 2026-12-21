@@ -1,6 +1,6 @@
 # Octopus Increase
 
-A version-controlled catalog of **MCP servers, skills and CLIs** that give AI coding agents more arms. It documents local app bridges with their ports, setup steps, config templates and test status, plus Windows install scripts and a list of tools to try next.
+The collection of MCP servers, skills and CLIs, enabled on demand rather than being installed 24/7, consuming more of the context window than necessary. Basically, my personal go-to list without the skills deemed to grow old. Made it public for instant access so you are welcome to link to it from your AGENTS.md or use it any way you like.
 
 ## Registered Bridges
 
