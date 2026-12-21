@@ -137,7 +137,7 @@ items:
   - id: heygen
     name: HeyGen
     kind: mcp
-    status: wanted
+    status: testing
     upstream_repo: ""
     docs: https://developers.heygen.com/mcp/claude-web
     mcp_server: "https://mcp.heygen.com/mcp/v1"
@@ -145,6 +145,7 @@ items:
     why: "Avatar and AI video generation from chat."
     source: "Claude app, Add custom connector screen"
     caution: "OAuth sign-in; HeyGen recommends its Creator plan or above."
+    note: "Connected in Claude Code at user scope (checked 2026-12-21). No video made yet."
 
   - id: hyperframes
     name: HyperFrames
