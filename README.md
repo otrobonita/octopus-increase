@@ -1,6 +1,6 @@
 # Octopus Increase
 
-A personal, version-controlled **MCP Registry (Local App Bridge Catalog)** — giving coding clients more arms by documenting trusted, verified local MCP bridges, their ports, setup instructions, and config templates.
+A version-controlled catalog of **MCP servers, skills and CLIs** that give AI coding agents more arms. It documents local app bridges with their ports, setup steps, config templates and test status, plus Windows install scripts and a list of tools to try next.
 
 ## Registered Bridges
 
@@ -32,4 +32,6 @@ node scripts/validate-registry.mjs
 - [Connectors: skills, MCP servers and apps to try next](./catalog/connectors.yaml)
 - [One-Click Setup & 1Password (`op`) Guide](./docs/one-click-setup-and-1password.md)
 - [1Password Secret Reference Template](./templates/secrets.env.tpl)
-- [Requirements Specification](./SPEC.md)
+
+## License
+[MIT](./LICENSE). The tools listed in the catalog have their own licenses.
