@@ -215,3 +215,44 @@ items:
     why: "Local speech-to-text: transcripts and subtitles."
     source: "Requested by owner"
     note: "Not found on PATH (checked 2026-12-21). Needs FFmpeg. Alternatives to compare: SYSTRAN/faster-whisper, ggml-org/whisper.cpp."
+
+  - id: threejs-skills
+    name: Three.js Skills
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/CloudAI-X/threejs-skills
+    license: MIT
+    stars: 5473
+    why: "3D on the web: 13 skills for shaders, lighting, animation, loaders and React Three Fiber."
+    source: "Claude suggestion, approved by owner"
+
+  - id: algorithmic-art
+    name: Algorithmic Art
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/anthropics/skills/tree/main/skills/algorithmic-art
+    license: "Apache-2.0"
+    why: "Generative art on canvas with p5.js and seeded randomness. By Anthropic."
+    source: "Claude suggestion, approved by owner"
+
+  - id: excalidraw
+    name: Excalidraw
+    kind: mcp
+    status: wanted
+    upstream_repo: https://github.com/excalidraw/excalidraw-mcp
+    mcp_server: "https://mcp.excalidraw.com"
+    license: "MIT (stated in package.json; no LICENSE file)"
+    stars: 5777
+    why: "Hand-drawn style diagrams, drawn live in the chat."
+    source: "Claude suggestion, approved by owner"
+    caution: "The remote server receives the diagram content; use the local build for anything confidential."
+
+  - id: gsap-skills
+    name: GSAP Skills
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/greensock/gsap-skills
+    license: MIT
+    stars: 20231
+    why: "Official skills for animating web pages and SVG with GSAP."
+    source: "Claude suggestion, approved by owner"
