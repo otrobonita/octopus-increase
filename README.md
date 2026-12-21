@@ -30,6 +30,8 @@ node scripts/validate-registry.mjs
 ## Documentation & Catalog
 - [Top 20 Developer MCP & CLI Catalog](./catalog/README.md) ([top-20.yaml](./catalog/top-20.yaml))
 - [Connectors: skills, MCP servers and apps to try next](./catalog/connectors.yaml)
+- [On and Off: install for a task, clean up after](./docs/on-off.md)
+- Setup guides: [HeyGen](./docs/mcp-heygen.md), [Blender](./docs/mcp-blender.md), [DaVinci Resolve](./docs/mcp-resolve.md)
 - [One-Click Setup & 1Password (`op`) Guide](./docs/one-click-setup-and-1password.md)
 - [1Password Secret Reference Template](./templates/secrets.env.tpl)
 
