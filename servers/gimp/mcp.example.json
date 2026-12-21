@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gimp-mcp": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/maorcc/gimp-mcp", "gimp-mcp"]
+    }
+  }
+}

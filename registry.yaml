@@ -1,0 +1,40 @@
+version: "0.1"
+name: "Octopus Increase"
+slug: "octopus-increase"
+
+bridges:
+  - id: blender
+    name: Blender MCP
+    category: 3d
+    transport: stdio
+    upstream_repo: https://github.com/ahujasid/blender-mcp
+    pinned_version: "TBD"
+    local_port: 9876
+    bind_host: 127.0.0.1
+    status: verified
+    last_verified: "2026-12-17"
+    notes: "Reference bridge for deep programmatic 3D control."
+
+  - id: comfyui
+    name: ComfyUI MCP
+    category: generative
+    transport: stdio
+    upstream_repo: https://github.com/Comfy-Org/comfy-mcp
+    pinned_version: "unpinned-testing"
+    local_port: 8188
+    bind_host: 127.0.0.1
+    status: testing
+    last_verified: ""
+    notes: "Connects to running local ComfyUI HTTP/WS server."
+
+  - id: gimp
+    name: GIMP 3 MCP
+    category: image
+    transport: stdio
+    upstream_repo: https://github.com/maorcc/gimp-mcp
+    pinned_version: "unpinned-testing"
+    local_port: 9877
+    bind_host: 127.0.0.1
+    status: testing
+    last_verified: ""
+    notes: "Requires GIMP 3.2+ standalone install and Python sidecar plugin."

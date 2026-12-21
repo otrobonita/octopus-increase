@@ -1,0 +1,271 @@
+version: "0.1"
+name: "Octopus Increase — Top 20 Developer MCP & CLI Catalog"
+note: "Curated 20 most popular developer CLIs and MCP servers with Windows install commands and 1Password (op) auth patterns. Keep only 3-5 MCP servers active per workspace to preserve context window budget."
+
+bootstrap:
+  - id: 1password-cli
+    name: 1Password CLI
+    cli_binary: op
+    install_windows: "winget install -e --id AgileBits.1Password.CLI --accept-source-agreements --accept-package-agreements"
+    role: "Injects secrets at runtime via op run / op read using Windows Hello or OP_SERVICE_ACCOUNT_TOKEN. Never stores plaintext tokens in configs."
+
+tools:
+  - id: github
+    name: GitHub
+    category: core-dev
+    profiles: [core-dev, full]
+    cli_binary: gh
+    install_windows: "winget install -e --id GitHub.cli --accept-source-agreements --accept-package-agreements"
+    login_cmd: "gh auth login"
+    mcp_transport: http
+    mcp_server: "https://api.githubcopilot.com/mcp/"
+    auth_mode: oauth-or-token
+    env_vars: [GITHUB_TOKEN]
+    op_ref: "op://Development/GitHub/token"
+
+  - id: vercel
+    name: Vercel
+    category: cloud-deploy
+    profiles: [core-dev, cloud-deploy, full]
+    cli_binary: vercel
+    install_windows: "npm install -g vercel"
+    login_cmd: "vercel login"
+    mcp_transport: http
+    mcp_server: "https://mcp.vercel.com"
+    auth_mode: oauth-or-token
+    env_vars: [VERCEL_TOKEN]
+    op_ref: "op://Development/Vercel/token"
+
+  - id: supabase
+    name: Supabase
+    category: data-backend
+    profiles: [core-dev, data-backend, full]
+    cli_binary: supabase
+    install_windows: "npm install -g supabase"
+    login_cmd: "supabase login"
+    mcp_transport: http
+    mcp_server: "https://mcp.supabase.com/mcp"
+    auth_mode: oauth-or-token
+    env_vars: [SUPABASE_ACCESS_TOKEN]
+    op_ref: "op://Development/Supabase/access_token"
+
+  - id: firebase
+    name: Firebase
+    category: data-backend
+    profiles: [core-dev, data-backend, full]
+    cli_binary: firebase
+    install_windows: "npm install -g firebase-tools"
+    login_cmd: "firebase login"
+    mcp_transport: stdio
+    mcp_server: "npx -y firebase-tools@latest mcp"
+    auth_mode: oauth
+    env_vars: []
+    op_ref: ""
+
+  - id: cloudflare
+    name: Cloudflare
+    category: cloud-deploy
+    profiles: [cloud-deploy, full]
+    cli_binary: wrangler
+    install_windows: "npm install -g wrangler"
+    login_cmd: "wrangler login"
+    mcp_transport: http
+    mcp_server: "https://observability.mcp.cloudflare.com/sse"
+    auth_mode: oauth-or-token
+    env_vars: [CLOUDFLARE_API_TOKEN]
+    op_ref: "op://Development/Cloudflare/api_token"
+
+  - id: stripe
+    name: Stripe
+    category: payments
+    profiles: [core-dev, full]
+    cli_binary: stripe
+    install_windows: "winget install -e --id Stripe.StripeCli --accept-source-agreements --accept-package-agreements"
+    login_cmd: "stripe login"
+    mcp_transport: http
+    mcp_server: "https://mcp.stripe.com"
+    auth_mode: token-or-oauth
+    env_vars: [STRIPE_API_KEY]
+    op_ref: "op://Development/Stripe/restricted_test_key"
+
+  - id: netlify
+    name: Netlify
+    category: cloud-deploy
+    profiles: [cloud-deploy, full]
+    cli_binary: netlify
+    install_windows: "npm install -g netlify-cli"
+    login_cmd: "netlify login"
+    mcp_transport: stdio
+    mcp_server: "npx -y @netlify/mcp"
+    auth_mode: oauth-or-token
+    env_vars: [NETLIFY_AUTH_TOKEN]
+    op_ref: "op://Development/Netlify/auth_token"
+
+  - id: flyio
+    name: Fly.io
+    category: cloud-deploy
+    profiles: [cloud-deploy, full]
+    cli_binary: flyctl
+    install_windows: "iwr https://fly.io/install.ps1 -useb | iex"
+    login_cmd: "flyctl auth login"
+    mcp_transport: none
+    mcp_server: ""
+    auth_mode: oauth-or-token
+    env_vars: [FLY_API_TOKEN]
+    op_ref: "op://Development/FlyIO/api_token"
+
+  - id: railway
+    name: Railway
+    category: cloud-deploy
+    profiles: [cloud-deploy, full]
+    cli_binary: railway
+    install_windows: "npm install -g @railway/cli"
+    login_cmd: "railway login"
+    mcp_transport: stdio
+    mcp_server: "npx -y @railway/mcp-server"
+    auth_mode: oauth-or-token
+    env_vars: [RAILWAY_TOKEN]
+    op_ref: "op://Development/Railway/token"
+
+  - id: neon
+    name: Neon Postgres
+    category: data-backend
+    profiles: [data-backend, full]
+    cli_binary: neonctl
+    install_windows: "npm install -g neonctl"
+    login_cmd: "neonctl auth"
+    mcp_transport: http
+    mcp_server: "https://mcp.neon.tech/mcp"
+    auth_mode: oauth-or-token
+    env_vars: [NEON_API_KEY]
+    op_ref: "op://Development/Neon/api_key"
+
+  - id: aws
+    name: AWS
+    category: cloud-deploy
+    profiles: [cloud-deploy, full]
+    cli_binary: aws
+    install_windows: "winget install -e --id Amazon.AWSCLI --accept-source-agreements --accept-package-agreements"
+    login_cmd: "aws sso login"
+    mcp_transport: stdio
+    mcp_server: "uvx awslabs.core-mcp-server@latest"
+    auth_mode: sso-or-keys
+    env_vars: [AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY]
+    op_ref: "op://Development/AWS/access_key_id"
+
+  - id: gcloud
+    name: Google Cloud
+    category: cloud-deploy
+    profiles: [cloud-deploy, full]
+    cli_binary: gcloud
+    install_windows: "winget install -e --id Google.CloudSDK --accept-source-agreements --accept-package-agreements"
+    login_cmd: "gcloud auth login"
+    mcp_transport: stdio
+    mcp_server: "npx -y @google-cloud/gcloud-mcp"
+    auth_mode: oauth
+    env_vars: []
+    op_ref: ""
+
+  - id: docker
+    name: Docker Desktop
+    category: infra
+    profiles: [infra, full]
+    cli_binary: docker
+    install_windows: "winget install -e --id Docker.DockerDesktop --accept-source-agreements --accept-package-agreements"
+    login_cmd: "docker login"
+    mcp_transport: stdio
+    mcp_server: "docker mcp gateway run"
+    auth_mode: oauth-or-token
+    env_vars: [DOCKER_TOKEN]
+    op_ref: "op://Development/Docker/token"
+
+  - id: playwright
+    name: Playwright
+    category: testing-docs
+    profiles: [core-dev, testing-docs, full]
+    cli_binary: playwright
+    install_windows: "npm install -g playwright"
+    login_cmd: ""
+    mcp_transport: stdio
+    mcp_server: "npx -y @playwright/mcp@latest"
+    auth_mode: none
+    env_vars: []
+    op_ref: ""
+
+  - id: chrome-devtools
+    name: Chrome DevTools
+    category: testing-docs
+    profiles: [testing-docs, full]
+    cli_binary: ""
+    install_windows: "npm install -g chrome-devtools-mcp"
+    login_cmd: ""
+    mcp_transport: stdio
+    mcp_server: "npx -y chrome-devtools-mcp@latest"
+    auth_mode: none
+    env_vars: []
+    op_ref: ""
+
+  - id: context7
+    name: Context7 Docs
+    category: testing-docs
+    profiles: [core-dev, testing-docs, full]
+    cli_binary: ""
+    install_windows: "npm install -g @upstash/context7-mcp"
+    login_cmd: ""
+    mcp_transport: stdio
+    mcp_server: "npx -y @upstash/context7-mcp"
+    auth_mode: optional-token
+    env_vars: [CONTEXT7_API_KEY]
+    op_ref: "op://Development/Context7/api_key"
+
+  - id: linear
+    name: Linear
+    category: product-design
+    profiles: [product-design, full]
+    cli_binary: ""
+    install_windows: ""
+    login_cmd: ""
+    mcp_transport: http
+    mcp_server: "https://mcp.linear.app/mcp"
+    auth_mode: oauth-or-token
+    env_vars: [LINEAR_API_KEY]
+    op_ref: "op://Development/Linear/api_key"
+
+  - id: notion
+    name: Notion
+    category: product-design
+    profiles: [product-design, full]
+    cli_binary: ""
+    install_windows: "npm install -g @notionhq/notion-mcp-server"
+    login_cmd: ""
+    mcp_transport: http
+    mcp_server: "https://mcp.notion.com/mcp"
+    auth_mode: oauth-or-token
+    env_vars: [NOTION_TOKEN]
+    op_ref: "op://Development/Notion/integration_token"
+
+  - id: figma
+    name: Figma
+    category: product-design
+    profiles: [product-design, full]
+    cli_binary: ""
+    install_windows: ""
+    login_cmd: ""
+    mcp_transport: http
+    mcp_server: "https://mcp.figma.com/mcp"
+    auth_mode: oauth-or-token
+    env_vars: [FIGMA_ACCESS_TOKEN]
+    op_ref: "op://Development/Figma/personal_access_token"
+
+  - id: sentry
+    name: Sentry
+    category: observability
+    profiles: [cloud-deploy, full]
+    cli_binary: sentry-cli
+    install_windows: "npm install -g @sentry/cli"
+    login_cmd: "sentry-cli login"
+    mcp_transport: http
+    mcp_server: "https://mcp.sentry.dev/mcp"
+    auth_mode: oauth-or-token
+    env_vars: [SENTRY_AUTH_TOKEN]
+    op_ref: "op://Development/Sentry/auth_token"

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Octopus Increase</title>
+  <desc id="desc">A bright, friendly coral octopus with eight flowing arms, turquoise suction cups, and a small golden spark.</desc>
+  <defs>
+    <linearGradient id="mantle" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffb36b"/><stop offset=".48" stop-color="#ff765f"/><stop offset="1" stop-color="#e94d67"/></linearGradient>
+    <linearGradient id="arm" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ff8e69"/><stop offset="1" stop-color="#ed526e"/></linearGradient>
+    <linearGradient id="sucker" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f5e8"/><stop offset="1" stop-color="#52cbbb"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="17" flood-color="#56365c" flood-opacity=".19"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="#643b66" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Eight playful, splayed arms -->
+    <path fill="url(#arm)" d="M366 487 C310 527 257 564 181 548 C126 536 116 482 151 457 C174 441 202 454 197 476 C193 493 170 494 164 480 C151 505 178 521 207 513 C263 497 297 450 335 418Z"/>
+    <path fill="url(#arm)" d="M365 514 C323 570 278 634 208 648 C151 660 128 620 153 588 C172 565 202 575 200 596 C198 613 176 619 166 607 C166 636 204 637 230 618 C278 583 298 530 337 484Z"/>
+    <path fill="url(#arm)" d="M397 531 C373 596 357 675 300 715 C253 748 215 718 229 681 C240 652 271 656 275 677 C278 694 259 706 245 698 C252 726 287 714 306 686 C340 637 342 580 367 522Z"/>
+    <path fill="url(#arm)" d="M435 532 C431 605 436 682 393 741 C358 790 313 774 314 735 C315 704 346 699 356 718 C365 734 350 752 334 749 C350 773 379 749 388 716 C406 658 390 602 402 538Z"/>
+    <path fill="url(#arm)" d="M531 487 C587 527 640 564 716 548 C771 536 781 482 746 457 C723 441 695 454 700 476 C704 493 727 494 733 480 C746 505 719 521 690 513 C634 497 600 450 562 418Z"/>
+    <path fill="url(#arm)" d="M532 514 C574 570 619 634 689 648 C746 660 769 620 744 588 C725 565 695 575 697 596 C699 613 721 619 731 607 C731 636 693 637 667 618 C619 583 599 530 560 484Z"/>
+    <path fill="url(#arm)" d="M500 531 C524 596 540 675 597 715 C644 748 682 718 668 681 C657 652 626 656 622 677 C619 694 638 706 652 698 C645 726 610 714 591 686 C557 637 555 580 530 522Z"/>
+    <path fill="url(#arm)" d="M462 532 C466 605 461 682 504 741 C539 790 584 774 583 735 C582 704 551 699 541 718 C532 734 547 752 563 749 C547 773 518 749 509 716 C491 658 507 602 495 538Z"/>
+    <!-- Head -->
+    <path fill="url(#mantle)" d="M344 342 C344 244 391 168 449 154 C507 168 554 244 554 342 C554 408 523 452 449 467 C375 452 344 408 344 342Z"/>
+  </g>
+  <!-- Soft highlights -->
+  <path d="M381 263 C394 220 419 195 444 185" fill="none" stroke="#ffd6a2" stroke-width="15" stroke-linecap="round" opacity=".8"/>
+  <path d="M363 363 C368 399 389 420 413 429" fill="none" stroke="#ffb18d" stroke-width="10" stroke-linecap="round" opacity=".65"/>
+  <!-- Curious, friendly face -->
+  <ellipse cx="410" cy="346" rx="12" ry="17" fill="#3e3155"/><ellipse cx="488" cy="346" rx="12" ry="17" fill="#3e3155"/>
+  <circle cx="414" cy="340" r="4" fill="white"/><circle cx="492" cy="340" r="4" fill="white"/>
+  <path d="M430 375 Q449 393 468 375" fill="none" stroke="#763b5d" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="389" cy="370" r="9" fill="#ffbd9d" opacity=".8"/><circle cx="509" cy="370" r="9" fill="#ffbd9d" opacity=".8"/>
+  <!-- Suckers: little mint rings -->
+  <g fill="url(#sucker)" stroke="#fff3e7" stroke-width="4">
+    <circle cx="172" cy="462" r="8"/><circle cx="189" cy="496" r="8"/><circle cx="226" cy="519" r="8"/>
+    <circle cx="170" cy="595" r="8"/><circle cx="205" cy="624" r="8"/><circle cx="248" cy="627" r="8"/>
+    <circle cx="249" cy="690" r="8"/><circle cx="288" cy="700" r="8"/><circle cx="323" cy="666" r="8"/>
+    <circle cx="335" cy="733" r="8"/><circle cx="374" cy="729" r="8"/><circle cx="397" cy="680" r="8"/>
+    <circle cx="726" cy="462" r="8"/><circle cx="709" cy="496" r="8"/><circle cx="672" cy="519" r="8"/>
+    <circle cx="728" cy="595" r="8"/><circle cx="693" cy="624" r="8"/><circle cx="650" cy="627" r="8"/>
+    <circle cx="649" cy="690" r="8"/><circle cx="610" cy="700" r="8"/><circle cx="575" cy="666" r="8"/>
+    <circle cx="563" cy="733" r="8"/><circle cx="524" cy="729" r="8"/><circle cx="501" cy="680" r="8"/>
+  </g>
+  <!-- A small growth spark -->
+  <path d="M626 204 L637 231 L664 242 L637 253 L626 280 L615 253 L588 242 L615 231Z" fill="#ffd36d" stroke="#643b66" stroke-width="7" stroke-linejoin="round"/>
+</svg>

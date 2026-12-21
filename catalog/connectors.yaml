@@ -1,0 +1,217 @@
+version: "0.1"
+name: "Octopus Increase — Connectors"
+note: "Skills, MCP servers and connected apps to try next. Being listed means wanted, not vetted: read the source and pin a version before installing. Star counts are from GitHub on the as_of date."
+as_of: "2026-12-21"
+install_policy: on-demand  # applies to every item: enable for the task that needs it, then disable or remove it. Never always-on.
+
+# Still to name (seen in the videos, but not readable in the screenshots)
+to_identify:
+  - "@grobaz short: #2, #4"
+  - "MCP.so top 10 video: #2, #3, #7, #8"
+  - "12 video tools video: #4, #5, #7-#12"
+
+# kind:       skill | mcp | app (desktop app with a built-in MCP server) | cli
+# status:     wanted | testing | adopted | rejected
+# catalog_id: id in top-20.yaml when the tool is already there (setup details live in that file)
+# mcp_server: official endpoint, when known
+
+items:
+  - id: superpowers
+    name: Superpowers
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/obra/superpowers
+    license: MIT
+    stars: 341336
+    why: "Agentic skills framework and software development method."
+    source: "@grobaz short, #7"
+
+  - id: cli-anything
+    name: CLI-Anything
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/HKUDS/CLI-Anything
+    license: Apache-2.0
+    stars: 74990
+    why: "Makes existing software controllable by agents through a CLI."
+    source: "@grobaz short, #3"
+
+  - id: claude-bughunter
+    name: Claude BugHunter
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/elementalsouls/Claude-BugHunter
+    license: MIT
+    stars: 39950
+    why: "Skill bundle for bug hunting and external red-team work."
+    source: "@grobaz short, #1"
+    caution: "Offensive security tooling: use only on systems you own or have written permission to test."
+
+  - id: lemo-opuscar
+    name: Lemo-Opuscar
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/lemomo-ai/lemo-opuscar
+    license: "Mixed: MIT (code), CC BY-NC 4.0 (docs, style prompts), CC BY 4.0 (demo films)"
+    stars: 31383
+    why: "99 film styles made entirely in code, plus your own."
+    source: "@grobaz short, #5"
+    caution: "The skill and style prompts are non-commercial; check the commercial licence before client work."
+
+  - id: ffmpeg-skill
+    name: FFmpeg Skill
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/kajisho5/ffmpeg-skill
+    license: MIT
+    stars: 18134
+    why: "Local video editing: cuts, captions, reframing, loudness, exports. Also ships an MCP server."
+    source: "@grobaz short, #6"
+    caution: "Several repos share this name; this is the most starred, not confirmed as the one in the video."
+
+  - id: playwright
+    name: Playwright
+    kind: mcp
+    status: wanted
+    catalog_id: playwright
+    upstream_repo: https://github.com/microsoft/playwright-mcp
+    license: Apache-2.0
+    stars: 41278
+    why: "Browser automation and testing."
+    source: "MCP.so top 10 video, #1"
+
+  - id: context7
+    name: Context7
+    kind: mcp
+    status: wanted
+    catalog_id: context7
+    upstream_repo: https://github.com/upstash/context7
+    license: MIT
+    stars: 66741
+    why: "Up-to-date library docs for agents."
+    source: "MCP.so top 10 video, #4"
+
+  - id: chrome-devtools
+    name: Chrome DevTools
+    kind: mcp
+    status: wanted
+    catalog_id: chrome-devtools
+    upstream_repo: https://github.com/ChromeDevTools/chrome-devtools-mcp
+    license: BSD-3-Clause
+    stars: 64011
+    why: "Lets agents inspect and debug a live Chrome."
+    source: "MCP.so top 10 video, #5"
+
+  - id: serena
+    name: Serena
+    kind: mcp
+    status: wanted
+    upstream_repo: https://github.com/oraios/serena
+    license: "GPL-3.0-or-later (SolidLSP component: MIT)"
+    stars: 32406
+    why: "Semantic code search and editing, instead of reading file after file."
+    source: "MCP.so top 10 video, #6"
+
+  - id: notion
+    name: Notion
+    kind: mcp
+    status: wanted
+    catalog_id: notion
+    upstream_repo: https://github.com/makenotion/notion-mcp-server
+    license: MIT
+    stars: 4756
+    why: "Search, read and work with Notion databases."
+    source: "MCP.so top 10 video, #9"
+
+  - id: supabase
+    name: Supabase
+    kind: mcp
+    status: wanted
+    catalog_id: supabase
+    upstream_repo: https://github.com/supabase/mcp
+    license: Apache-2.0
+    stars: 3067
+    why: "Manage Supabase databases and projects."
+    source: "MCP.so top 10 video, #10"
+
+  - id: heygen
+    name: HeyGen
+    kind: mcp
+    status: wanted
+    upstream_repo: ""
+    docs: https://developers.heygen.com/mcp/claude-web
+    mcp_server: "https://mcp.heygen.com/mcp/v1"
+    license: "Proprietary service"
+    why: "Avatar and AI video generation from chat."
+    source: "Claude app, Add custom connector screen"
+    caution: "OAuth sign-in; HeyGen recommends its Creator plan or above."
+
+  - id: hyperframes
+    name: HyperFrames
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/heygen-com/hyperframes
+    mcp_server: "https://mcp.heygen.com/mcp/hyperframes"
+    license: Apache-2.0
+    stars: 111209
+    why: "Write HTML, render MP4. Edits own footage or creates video with an agent. By HeyGen."
+    source: "12 video tools video, #1"
+    caution: "Local use needs Node.js. Separate endpoint from the HeyGen connector."
+
+  - id: remotion
+    name: Remotion
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/remotion-dev/remotion
+    skills_repo: https://github.com/remotion-dev/skills
+    license: "Remotion License (source-available)"
+    stars: 80620
+    why: "Videos built from React components: captions, layouts, titles, zooms, sound."
+    source: "12 video tools video, #2"
+    caution: "Free for individuals and for-profits with up to 3 employees; larger companies need a company license."
+
+  - id: tesseract
+    name: Tesseract by Mirage
+    kind: skill
+    status: wanted
+    upstream_repo: https://github.com/mirage-hq/Tesseract
+    mcp_server: "https://mcp.mirage.app/mcp"
+    license: "Unclear: GitHub detects no standard license"
+    stars: 446
+    why: "Editing, motion graphics, 3D and sound in one local project. Runs on Windows."
+    source: "12 video tools video, #3"
+    caution: "Local editing is free; media generation and remote rendering need a paid plan. tesseract.dev is a different source, not confirmed as Mirage."
+
+  - id: instagram-edits
+    name: Instagram Edits
+    kind: app
+    status: wanted
+    upstream_repo: ""
+    mcp_server: "http://127.0.0.1:19501/mcp"
+    license: "Proprietary app"
+    why: "Meta's Reels editor, with a built-in local MCP server."
+    source: "12 video tools video, #6"
+    caution: "Mac only, so it cannot run on a Windows PC. Endpoint comes from third-party guides; no Meta docs found."
+
+  - id: ffmpeg
+    name: FFmpeg
+    kind: cli
+    status: wanted
+    upstream_repo: https://github.com/FFmpeg/FFmpeg
+    install_windows: "winget install -e --id Gyan.FFmpeg"
+    license: "LGPL-2.1-or-later; GPL when built with GPL parts, as the Gyan full build is"
+    stars: 70028
+    why: "Convert, cut, mix and encode video and audio."
+    source: "Requested by owner"
+    note: "Already on this PC: 8.1.1 full build via winget (checked 2026-12-21). ffmpeg-skill builds on it."
+
+  - id: whisper
+    name: Whisper
+    kind: cli
+    status: wanted
+    upstream_repo: https://github.com/openai/whisper
+    license: MIT
+    stars: 115225
+    why: "Local speech-to-text: transcripts and subtitles."
+    source: "Requested by owner"
+    note: "Not found on PATH (checked 2026-12-21). Needs FFmpeg. Alternatives to compare: SYSTRAN/faster-whisper, ggml-org/whisper.cpp."

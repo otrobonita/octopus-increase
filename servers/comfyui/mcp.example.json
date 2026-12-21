@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "comfy-mcp": {
+      "command": "uvx",
+      "args": ["comfy-mcp"],
+      "env": {
+        "COMFY_URL": "http://127.0.0.1:8188"
+      }
+    }
+  }
+}
