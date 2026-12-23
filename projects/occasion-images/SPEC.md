@@ -1,6 +1,6 @@
 # Occasion images 2027: spec
 
-> **Status:** v0.1, 2026-12-18. Image-model pass: 11 of 50 done; the rest wait on a credit decision (§5). Blender pass planned next (§6).
+> **Status:** v0.2, 2026-12-21. All 50 done: 11 from an image model (§5), 39 made in Blender (§6).
 > **What:** 50 square illustrations, one per occasion, in one shared style. Only the scene changes.
 > **Exact prompts sent:** [`shots.json`](./shots.json). **Images:** [`images/`](./images/).
 
@@ -14,7 +14,7 @@
 | Size | 1080 × 1080 px, square |
 | Format | PNG, sRGB |
 | Final files | `images/MMDD-slug.png`, for example `images/0101-new-years-day.png` |
-| Model output | `images/raw/MMDD-slug.png`, kept unedited as generated |
+| Raw output | `images/raw/MMDD-slug.png`, unedited, from the image model or from Blender |
 | Contact sheet | `images/contact-sheet.png`, all 50 on one page for review |
 
 ---
@@ -168,88 +168,75 @@ An image ships only when all of these hold:
 7. Solemn shots hold their tone: nothing cute, nothing cartoonish.
 8. The scene matches the brief: the right objects and the right absence.
 
-Misses are regenerated with the same prompt first; the prompt is tightened only if the miss repeats.
+Image-model misses are regenerated with the same prompt first; the prompt is tightened only if the miss repeats. Blender misses are fixed in the scene function and rendered again.
 
 ---
 
-## 5. Production, pass 1: image model (11 of 50 done)
+## 5. Production, pass 1: image model (11 images)
 
 | Item | Value |
 | :--- | :--- |
+| Shots | 0101 New Year's Day through 0317 St Patrick's Day |
 | Route | Figma MCP `generate_image`, into the Figma file *Occasion images 2027* (drafts) |
 | Model | `gemini-3.1-flash-image` (Google's "Nano Banana" family), 1024 × 1024 output |
-| Why this route | No Gemini API key on this machine, and Vercel AI Gateway does not serve Gemini's image models. Figma does. |
-| Post | `finish.py` crops any paper margin, scales to 1080 × 1080, snaps ground and paper to the exact hex values, checks the palette and builds the contact sheet. |
-| Cost | Figma AI credits: 13 calls on 2026-12-18 (3 style tests, 10 for the set) used up the day's allowance. It resets daily at 00:00 UTC. |
 
-**Done (11):** every shot from 0101 New Year's Day through 0317 St Patrick's Day. The New Year's Day image is the third style test, made with the final prompt.
+The first prompt gave a cream paper margin with a frame line ("a print on a sheet"). The edge-to-edge sentence in the style block fixed most of it, and `finish.py` crops what remains.
 
-**Open (39):** 0320 Nowruz through 1231 New Year's Eve. Three ways to finish, not yet decided:
+Four of the 11 needed a repair after a closer look. Each one is recorded as `repair` in `shots.json`, and `finish.py` applies it:
 
-| Option | Model | Cost | When |
-| :--- | :--- | :--- | :--- |
-| Figma Weave | Nano Banana 2 (same family, same prompts) | 6 Weave credits per image, 234 for 39 | At once |
-| Wait for Figma's daily reset | `gemini-3.1-flash-image` | Included in the Figma plan | About 13 a day, so 3 more days |
-| Vercel AI Gateway | GPT Image 2 (not Nano Banana) | A few USD of AI Gateway credits | At once, but all 50 redone so the set keeps one look |
-
-What the style tests showed:
-
-- The first prompt gave a cream paper margin with a frame line ("a print on a sheet"). The edge-to-edge sentence in the style block fixed most of it, and `finish.py` crops what remains (2 of 11 needed it).
-- The colours hold: the ground comes out around `#16120c` and the paper around `#fbf0d6` before the snap. Off-palette pixels are 1–4 %, all on anti-aliased edges.
-
-Run the finishing step again after replacing any raw image:
-
-```powershell
-python projects/occasion-images/finish.py
-```
+| Shot | Fault | Repair |
+| :--- | :--- | :--- |
+| 0101 New Year's Day | The table stopped short of the right edge | Cropped |
+| 0204 World Cancer Day | Slate-blue window sky, a fourth colour | Set to the ground colour |
+| 0308 Women's Day | Drawing stopped short of the right and bottom edges | Cropped |
+| 0317 St Patrick's Day | Dark margin on all four sides | Cropped |
 
 ---
 
-## 6. Production, pass 2: Blender (next)
+## 6. Production, pass 2: Blender (39 images)
 
-Blender 5.3 is installed, and the Blender MCP bridge is registered in [`registry.yaml`](../../registry.yaml) (`127.0.0.1:9876`). The image-model set serves as the composition reference, and Blender gives exact colours, a repeatable camera and props shared across scenes.
+Shots 0320 Nowruz through 1231 New Year's Eve. Each scene is a real 3D scene built by a short Python function, rendered in background Blender 5.3 to match the first 11.
 
 ### 6.1 Look
 
-- **Render engine:** EEVEE, or Workbench in Flat lighting mode. Every material is an Emission shader at strength 1.0, so no lighting gradient appears.
-- **Colour management:** View Transform **Standard**, Look None, Exposure 0, Gamma 1. AgX and Filmic shift the hex colours; Standard keeps `#fff4df` as `#fff4df` in the PNG.
-- **World:** flat `#15110d`.
-- **Materials:** three only, `INK #15110d`, `PAPER #fff4df` and `ACCENT #d9a34a`, plus `ACCENT_RED #b8432e` for the three red shots.
-- **Lines:** Freestyle, or a Grease Pencil Line Art modifier, in `#fff4df` at constant thickness and roughly 2 px at 1080. No taper, so the line reads as ink.
-- **Output:** 1080 × 1080, PNG RGB 8-bit, film not transparent.
-- **Camera:** one camera rig shared by all scenes. Use a long lens (about 70 mm) or orthographic, eye level or a slight top-down view, and leave dark negative space above.
+- **Render engine:** EEVEE at 1080 × 1080, dither off, view transform Standard, so the hex colours come out exact.
+- **Materials:** flat Emission in `#15110d`, `#fff4df`, `#d9a34a`, plus `#b8432e` for the three red shots. No shading.
+- **Light:** some surfaces are "paper in the sun": cream where the sun reaches, ink where it is blocked, with a hard edge. That gives cast shadows without gradients.
+- **Lines:** Freestyle, 4.2 px (2.6 px for small details) with a slight hand wobble. Paper, gold and red shapes get ink lines; ink shapes get paper lines.
+- **Hand-drawn shapes:** coats, leaves, flowers, the cat and similar are flat cut-outs placed in the 3D scene.
 
-### 6.2 Prop kit (build once, reuse)
+### 6.2 Run it
 
-Count of scenes that use each prop, from the shot list:
+```powershell
+cd <your clone>\projects\occasion-images\blender
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -P render.py -- all
+```
 
-| Prop | Scenes |
-| :--- | --: |
-| Chair / armchair / stool | 16 |
-| Table / desk / bench | 14 |
-| Candle / lamp / lantern | 11 |
-| Plate / bowl / dish | 9 |
-| Window / door | 8 |
-| Book / notebook / paper | 8 |
-| Cup / mug / glass | 6 |
-| Coat / coat rack | 4 |
-| Clock | 3 |
+Swap `all` for one or more slugs, for example `0808-cat-day`. Then run the finishing step from the folder above:
 
-Building the chair, table, candle, window and cup first covers more than half the set.
+```powershell
+python finish.py
+```
+
+`render.py` writes the raw image, plus an editable scene in `blender/blend/<slug>.blend`. The `.blend` files are not committed, because the command above makes them again.
 
 ### 6.3 File layout
 
 ```text
 projects/occasion-images/
 ├── SPEC.md          # this file
-├── shots.json       # prompts and per-shot data (Blender scripts read it too)
-├── prompt.py        # prints the exact prompt for a shot
-├── finish.py        # border crop, resize, levels snap, palette check, contact sheet
-├── images/          # final 1080 PNGs (image-model pass)
-│   └── raw/         # untouched model output
-└── blender/         # next pass
-    ├── kit.blend    # shared props, materials, camera rig
-    └── renders/     # final 1080 PNGs (Blender pass)
+├── shots.json       # per-shot data: scene, accent, tone, source, repair
+├── prompt.py        # prints the exact image-model prompt for a shot
+├── finish.py        # border crop, resize, levels, repairs, colour checks, contact sheet
+├── images/          # the 50 final 1080 PNGs and contact-sheet.png
+│   └── raw/         # untouched output from the image model or Blender
+└── blender/
+    ├── kit.py       # look and shared props: chairs, tables, candles, coats, windows
+    ├── scenes_h1.py # scenes, March to June
+    ├── scenes_h2.py # scenes, July to December
+    ├── scenes.py    # collects both
+    ├── render.py    # renders scenes to images/raw/
+    └── blend/       # editable scenes, made by render.py, not committed
 ```
 
 ---

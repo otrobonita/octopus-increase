@@ -1,13 +1,17 @@
-"""Finish the image-model pass.
+"""Turn the raw images into the finished set.
 
 For every raw image in images/raw/, this script:
-  1. crops away a cream paper margin if the model drew one
+  1. crops away a cream paper margin if the image model drew one
   2. centre-crops to square and scales to 1080 x 1080 (Lanczos)
   3. snaps the levels so the ground is exactly #15110d and the paper exactly #fff4df
      (a per-channel linear map from the measured dark and light to the palette;
      anti-aliasing and the accent come along with it)
-  4. reports how much of the image is still off-palette (acceptance check 3)
-  5. saves images/<slug>.png and builds images/contact-sheet.png in date order
+  4. applies the shot's "repair" from shots.json, if it has one:
+     crop [left, top, right, bottom] as shares of the image, or flatten_dark
+  5. reports how much of the image is still off-palette (acceptance check 3)
+  6. saves images/<slug>.png and builds images/contact-sheet.png in date order
+
+Shots with "source": "blender" already have exact colours and size, so steps 1-4 are skipped.
 
     python finish.py
 """
@@ -15,7 +19,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "images" / "raw"
@@ -81,6 +85,28 @@ def off_palette(img: Image.Image, limit: float = 70) -> float:
     return float((d > limit).mean())
 
 
+def repair(img: Image.Image, how: dict) -> Image.Image:
+    if "crop" in how:
+        w, h = img.size
+        l, t, r, b = how["crop"]
+        img = img.crop((round(l * w), round(t * h), round(r * w), round(b * h))).resize(SIZE, Image.LANCZOS)
+    if how.get("flatten_dark"):
+        a = np.asarray(img).copy()
+        a[a.max(axis=2) < 75] = GROUND
+        img = Image.fromarray(a)
+    return img
+
+
+def stray_colour(img: Image.Image, limit: float = 20) -> float:
+    """Share of the image that is a flat area in a colour outside the palette. off_palette
+    misses a dark fourth colour because it sits close to the ground; this one does not.
+    Edges are left out: they are mixes of two palette colours."""
+    spread = np.asarray(img.filter(ImageFilter.MaxFilter(7)), int) - np.asarray(img.filter(ImageFilter.MinFilter(7)), int)
+    flat = np.asarray(img, float)[spread.max(axis=2) < 16]
+    d = np.sqrt(((flat[:, None, :] - PALETTE[None]) ** 2).sum(-1)).min(axis=1)
+    return float((d > limit).sum() / (img.size[0] * img.size[1]))
+
+
 def find_raw(slug: str) -> Path | None:
     for ext in (".png", ".jpg", ".jpeg", ".webp"):
         p = RAW / f"{slug}{ext}"
@@ -112,13 +138,19 @@ def main() -> None:
         if raw is None:
             missing.append(shot["slug"])
             continue
-        img, cropped = strip_paper_border(Image.open(raw).convert("RGB"))
-        img = snap_levels(square(img))
+        img, cropped = Image.open(raw).convert("RGB"), False
+        if shot["source"] == "blender":
+            assert img.size == SIZE, f"{shot['slug']} is {img.size}"
+        else:
+            img, cropped = strip_paper_border(img)
+            img = repair(snap_levels(square(img)), shot.get("repair", {}))
         out = OUT / f"{shot['slug']}.png"
         img.save(out, optimize=True)
-        share = off_palette(img)
-        notes = (["paper border cropped"] if cropped else []) + (["check colours"] if share > 0.05 else [])
-        print(f"{shot['slug']:32s} off-palette {share:5.1%}  {', '.join(notes)}")
+        share, stray = off_palette(img), stray_colour(img)
+        notes = ["paper border cropped"] if cropped else []
+        notes += ["repaired"] if "repair" in shot else []
+        notes += ["check colours"] if share > 0.05 or stray > 0.002 else []
+        print(f"{shot['slug']:32s} off-palette {share:5.1%}  stray {stray:5.2%}  {', '.join(notes)}")
         done.append((shot, out))
     if done:
         contact_sheet(done)
