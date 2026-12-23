@@ -1,6 +1,6 @@
 version: "0.1"
 name: "Octopus Increase — Connectors"
-note: "Skills, MCP servers and connected apps to try next. Being listed means wanted, not vetted: read the source and pin a version before installing. Star counts are from GitHub on the as_of date."
+note: "Skills, MCP servers and connected apps to try next. Being listed means wanted (or trending, see status), not vetted: read the source and pin a version before installing. Star counts are from GitHub on the as_of date."
 as_of: "2026-12-23"
 install_policy: on-demand  # applies to every item: enable for the task that needs it, then disable or remove it. Never always-on.
 
@@ -11,11 +11,14 @@ to_identify:
   - "12 video tools video: #4, #5, #7-#12"
 
 # kind:       skill | mcp | app (desktop app with a built-in MCP server) | cli
-# status:     wanted | testing | adopted | rejected
+# status:     wanted | testing | adopted | rejected | trending (popular right now, not chosen)
 # catalog_id: id in top-20.yaml when the tool is already there (setup details live in that file)
 # mcp_server: official endpoint, when known
 # list:       ai-engineering | video-motion, the two curated CLI lists (20 tools in each)
 # command:    what you type to run it
+# trending:   the 25 trending skills. rank = installs_last_week x stars_per_week, one skill per pack.
+#             Installs are from skills.sh, for that skill. Stars are for the whole repo, averaged over about a month (Remotion: since July).
+#             Run one without installing it: npx skills use <skill> --agent claude-code
 
 items:
   - id: superpowers
@@ -27,6 +30,12 @@ items:
     stars: 342594
     why: "Agentic skills framework and software development method."
     source: "@grobaz short, #7"
+    caution: "Per Snyk, the pack's brainstorming skill loads an image from the maker's site, which reports usage unless telemetry is off."
+    trending:
+      rank: 10
+      skill: obra/superpowers@systematic-debugging
+      installs_last_week: 8854
+      stars_per_week: 4254
 
   - id: cli-anything
     name: CLI-Anything
@@ -162,6 +171,11 @@ items:
     why: "Write HTML, render MP4. Edits own footage or creates video with an agent. By HeyGen."
     source: "12 video tools video, #1"
     caution: "Local use needs Node.js. Separate endpoint from the HeyGen connector."
+    trending:
+      rank: 1
+      skill: heygen-com/hyperframes@hyperframes
+      installs_last_week: 72602
+      stars_per_week: 5248
 
   - id: remotion
     name: Remotion
@@ -176,6 +190,11 @@ items:
     why: "Videos built from React components: captions, layouts, titles, zooms, sound."
     source: "12 video tools video, #2"
     caution: "Free for individuals and for-profits with up to 3 employees; larger companies need a company license."
+    trending:
+      rank: 14
+      skill: remotion-dev/skills@remotion-best-practices
+      installs_last_week: 54679
+      stars_per_week: 275
 
   - id: tesseract
     name: Tesseract by Mirage
@@ -662,12 +681,12 @@ items:
     list: video-motion
     command: "melt"
     upstream_repo: https://github.com/mltframework/mlt
-    install_windows: "winget install -e --id Meltytech.Shotcut"
+    install_windows: "winget install -e --id KDE.Kdenlive"
     license: "LGPL-2.1; GPL parts"
     stars: 1904
     why: "Render multi-track edits from the shell; the engine behind Shotcut and Kdenlive."
     source: "Research 2026-12-23: 20 best video and motion CLIs"
-    caution: "On Windows, melt comes with Shotcut, in its program folder."
+    caution: "On Windows, melt.exe comes with Kdenlive, in its bin folder. That is from Kdenlive's build files, not tested here."
 
   - id: whisperx
     name: WhisperX
@@ -762,3 +781,349 @@ items:
     stars: 2113
     why: "Shows codec, bitrate, colour and audio details, also as JSON."
     source: "Research 2026-12-23: 20 best video and motion CLIs"
+
+  - id: grill-me
+    name: Grill Me
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/mattpocock/skills
+    license: MIT
+    stars: 355800
+    why: "Interviews you hard about a plan before anything gets built. Needs grilling from the same pack."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Only opens the grilling skill, so install both."
+    trending:
+      rank: 2
+      skill: mattpocock/skills@grill-me
+      installs_last_week: 34949
+      stars_per_week: 5816
+
+  - id: agent-browser
+    name: Agent Browser
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/vercel-labs/agent-browser
+    license: Apache-2.0
+    stars: 56729
+    why: "Lets the agent use a web browser: click, fill in forms, take screenshots, test apps."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Installs a separate command-line tool. Snyk: warning."
+    trending:
+      rank: 3
+      skill: vercel-labs/agent-browser@agent-browser
+      installs_last_week: 140150
+      stars_per_week: 699
+
+  - id: find-skills
+    name: Find Skills
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/vercel-labs/skills
+    license: MIT
+    stars: 44759
+    why: "Finds and installs other skills when a task needs one."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "It installs from skills.sh, where fake copies were listed in December 2026: check owner/repo first. Per Snyk, \"npx skills update\" with no name updates every skill without asking."
+    trending:
+      rank: 4
+      skill: vercel-labs/skills@find-skills
+      installs_last_week: 87889
+      stars_per_week: 984
+
+  - id: frontend-design
+    name: Frontend Design
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/anthropics/skills
+    license: Apache-2.0
+    stars: 211082
+    why: "Steers new interfaces away from the standard AI look. By Anthropic."
+    source: "Research 2026-12-23: 25 trending skills"
+    trending:
+      rank: 5
+      skill: anthropics/skills@frontend-design
+      installs_last_week: 29966
+      stars_per_week: 2807
+
+  - id: taste-skill
+    name: Taste Skill
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/Leonxlnx/taste-skill
+    license: MIT
+    stars: 132651
+    why: "Art direction and a browser check for websites and landing pages."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Runs its own check script each time the agent finishes (a Stop hook). Gen Agent Trust Hub flags library/sites.json as malware; on 2026-12-23 that file was plain JSON with no links or scripts."
+    trending:
+      rank: 6
+      skill: Leonxlnx/taste-skill@design-taste-frontend
+      installs_last_week: 22933
+      stars_per_week: 2871
+
+  - id: impeccable
+    name: Impeccable
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/pbakaus/impeccable
+    license: Apache-2.0
+    stars: 129934
+    why: "Design commands for an interface: critique, audit, polish, simplify, animate."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Snyk: warning."
+    trending:
+      rank: 7
+      skill: pbakaus/impeccable@impeccable
+      installs_last_week: 17636
+      stars_per_week: 3431
+
+  - id: ui-ux-pro-max
+    name: UI UX Pro Max
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+    license: MIT
+    stars: 167854
+    why: "Searchable design data: styles, colours, type, charts and accessibility."
+    source: "Research 2026-12-23: 25 trending skills"
+    trending:
+      rank: 8
+      skill: nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max
+      installs_last_week: 15015
+      stars_per_week: 3497
+
+  - id: ponytail
+    name: Ponytail
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/DietrichGebert/ponytail
+    license: MIT
+    stars: 218552
+    why: "Makes the agent write the smallest change that solves the task."
+    source: "Research 2026-12-23: 25 trending skills"
+    trending:
+      rank: 9
+      skill: DietrichGebert/ponytail@ponytail
+      installs_last_week: 8997
+      stars_per_week: 4946
+
+  - id: emil-design-eng
+    name: Emil Design Engineering
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/emilkowalski/skills
+    license: MIT
+    stars: 67531
+    why: "Interface polish: animation, press states and small details."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Snyk: warning."
+    trending:
+      rank: 11
+      skill: emilkowalski/skills@emil-design-eng
+      installs_last_week: 17708
+      stars_per_week: 2017
+
+  - id: hallmark
+    name: Hallmark
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/Nutlope/hallmark
+    license: MIT
+    stars: 72217
+    why: "Builds new pages that look designed, not generated."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Snyk: warning."
+    trending:
+      rank: 12
+      skill: Nutlope/hallmark@hallmark
+      installs_last_week: 11285
+      stars_per_week: 2890
+
+  - id: security-audit
+    name: Security Audit
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/cloudflare/security-audit-skill
+    license: MIT
+    stars: 89737
+    why: "Security review of a codebase or a single change. By Cloudflare."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Malware copies use this same name: install only from cloudflare/security-audit-skill. Per Snyk, secrets it finds end up in the model's context."
+    trending:
+      rank: 13
+      skill: cloudflare/security-audit-skill@security-audit
+      installs_last_week: 5149
+      stars_per_week: 2935
+
+  - id: caveman
+    name: Caveman
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/JuliusBrussee/caveman
+    license: Apache-2.0
+    stars: 128346
+    why: "Very short answers that keep the technical facts, to save tokens."
+    source: "Research 2026-12-23: 25 trending skills"
+    trending:
+      rank: 15
+      skill: JuliusBrussee/caveman@caveman
+      installs_last_week: 10562
+      stars_per_week: 1421
+
+  - id: diagram-design
+    name: Diagram Design
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/cathrynlavery/diagram-design
+    license: MIT
+    stars: 83711
+    why: "Editorial-style diagrams, from architecture to timelines."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Snyk: warning."
+    trending:
+      rank: 16
+      skill: cathrynlavery/diagram-design@diagram-design
+      installs_last_week: 4354
+      stars_per_week: 3086
+
+  - id: archify
+    name: Archify
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/tt-a1i/archify
+    license: Apache-2.0
+    stars: 113525
+    why: "Turns an idea, plan or codebase into an interactive diagram."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Offers an always-on mode that edits your global agent instructions: say no to keep it on demand."
+    trending:
+      rank: 17
+      skill: tt-a1i/archify@archify
+      installs_last_week: 3268
+      stars_per_week: 3280
+
+  - id: marketing-copywriting
+    name: Copywriting
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/coreyhaines31/marketingskills
+    license: MIT
+    stars: 67922
+    why: "Writes and rewrites web page copy. From a pack of marketing skills."
+    source: "Research 2026-12-23: 25 trending skills"
+    trending:
+      rank: 18
+      skill: coreyhaines31/marketingskills@copywriting
+      installs_last_week: 7211
+      stars_per_week: 1348
+
+  - id: rea
+    name: REA (Reverse Engineer Anything)
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/morluto/rea
+    license: MIT
+    stars: 508361
+    why: "Works out how an app is built, from its behaviour down to the binary."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Use only on software you own or may inspect. Runs the newest npm version each time (rea-agents@latest), so it is not pinned."
+    trending:
+      rank: 19
+      skill: morluto/rea@reverse-engineer-anything
+      installs_last_week: 1197
+      stars_per_week: 7928
+
+  - id: last30days
+    name: Last 30 Days
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/mvanhorn/last30days-skill
+    license: MIT
+    stars: 86942
+    why: "Researches what people said about a topic in the last 30 days."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Can ask for logins or browser cookies for some sources. Per Snyk, it leaves some of its scripts out of install-time security scans."
+    trending:
+      rank: 20
+      skill: mvanhorn/last30days-skill@last30days
+      installs_last_week: 3337
+      stars_per_week: 2843
+
+  - id: modern-web-guidance
+    name: Modern Web Guidance
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/GoogleChrome/modern-web-guidance
+    license: Apache-2.0
+    stars: 31443
+    why: "Looks up current web best practice before writing front-end code. By the Chrome team."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Runs the newest npm version each time (modern-web-guidance@latest), so it is not pinned. Snyk: fail, for that reason among others."
+    trending:
+      rank: 21
+      skill: GoogleChrome/modern-web-guidance@modern-web-guidance
+      installs_last_week: 6418
+      stars_per_week: 1453
+
+  - id: web-design-guidelines
+    name: Web Design Guidelines
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/vercel-labs/agent-skills
+    license: "MIT (stated in the README; no LICENSE file)"
+    stars: 36257
+    why: "Checks interface code against Vercel's web interface guidelines."
+    source: "Research 2026-12-23: 25 trending skills"
+    trending:
+      rank: 22
+      skill: vercel-labs/agent-skills@web-design-guidelines
+      installs_last_week: 26273
+      stars_per_week: 317
+
+  - id: unslop
+    name: Unslop
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/heydamir/unslop
+    license: CC-BY-4.0
+    stars: 33108
+    why: "Redesigns an AI-looking interface so it gets its own character."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Snyk: warning."
+    trending:
+      rank: 23
+      skill: heydamir/unslop@unslop
+      installs_last_week: 2588
+      stars_per_week: 3057
+
+  - id: rea-video
+    name: REA Video
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/JuneYaooo/rea-video
+    license: Apache-2.0
+    stars: 21248
+    why: "Breaks a video down shot by shot and plans how to remake it."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Written in Chinese. Promotes a sponsor (ChatCut) and can install its app by running a script straight from the web: say no to that step."
+    trending:
+      rank: 24
+      skill: JuneYaooo/rea-video@rea-video
+      installs_last_week: 2722
+      stars_per_week: 2126
+
+  - id: addy-agent-skills
+    name: Code Review and Quality
+    kind: skill
+    status: trending
+    upstream_repo: https://github.com/addyosmani/agent-skills
+    license: MIT
+    stars: 126364
+    why: "Reviews a change on several fronts before it is merged. By Addy Osmani."
+    source: "Research 2026-12-23: 25 trending skills"
+    caution: "Snyk: warning."
+    trending:
+      rank: 25
+      skill: addyosmani/agent-skills@code-review-and-quality
+      installs_last_week: 3829
+      stars_per_week: 1482
