@@ -1,7 +1,7 @@
 version: "0.1"
 name: "Octopus Increase — Connectors"
 note: "Skills, MCP servers and connected apps to try next. Being listed means wanted, not vetted: read the source and pin a version before installing. Star counts are from GitHub on the as_of date."
-as_of: "2026-12-21"
+as_of: "2026-12-23"
 install_policy: on-demand  # applies to every item: enable for the task that needs it, then disable or remove it. Never always-on.
 
 # Still to name (seen in the videos, but not readable in the screenshots)
@@ -14,6 +14,8 @@ to_identify:
 # status:     wanted | testing | adopted | rejected
 # catalog_id: id in top-20.yaml when the tool is already there (setup details live in that file)
 # mcp_server: official endpoint, when known
+# list:       ai-engineering | video-motion, the two curated CLI lists (20 tools in each)
+# command:    what you type to run it
 
 items:
   - id: superpowers
@@ -22,7 +24,7 @@ items:
     status: wanted
     upstream_repo: https://github.com/obra/superpowers
     license: MIT
-    stars: 341336
+    stars: 342594
     why: "Agentic skills framework and software development method."
     source: "@grobaz short, #7"
 
@@ -32,7 +34,7 @@ items:
     status: wanted
     upstream_repo: https://github.com/HKUDS/CLI-Anything
     license: Apache-2.0
-    stars: 74990
+    stars: 75445
     why: "Makes existing software controllable by agents through a CLI."
     source: "@grobaz short, #3"
 
@@ -42,7 +44,7 @@ items:
     status: wanted
     upstream_repo: https://github.com/elementalsouls/Claude-BugHunter
     license: MIT
-    stars: 39950
+    stars: 40479
     why: "Skill bundle for bug hunting and external red-team work."
     source: "@grobaz short, #1"
     caution: "Offensive security tooling: use only on systems you own or have written permission to test."
@@ -53,7 +55,7 @@ items:
     status: wanted
     upstream_repo: https://github.com/lemomo-ai/lemo-opuscar
     license: "Mixed: MIT (code), CC BY-NC 4.0 (docs, style prompts), CC BY 4.0 (demo films)"
-    stars: 31383
+    stars: 32311
     why: "99 film styles made entirely in code, plus your own."
     source: "@grobaz short, #5"
     caution: "The skill and style prompts are non-commercial; check the commercial licence before client work."
@@ -64,7 +66,7 @@ items:
     status: wanted
     upstream_repo: https://github.com/kajisho5/ffmpeg-skill
     license: MIT
-    stars: 18134
+    stars: 18568
     why: "Local video editing: cuts, captions, reframing, loudness, exports. Also ships an MCP server."
     source: "@grobaz short, #6"
     caution: "Several repos share this name; this is the most starred, not confirmed as the one in the video."
@@ -76,7 +78,7 @@ items:
     catalog_id: playwright
     upstream_repo: https://github.com/microsoft/playwright-mcp
     license: Apache-2.0
-    stars: 41278
+    stars: 41362
     why: "Browser automation and testing."
     source: "MCP.so top 10 video, #1"
 
@@ -87,7 +89,7 @@ items:
     catalog_id: context7
     upstream_repo: https://github.com/upstash/context7
     license: MIT
-    stars: 66741
+    stars: 66851
     why: "Up-to-date library docs for agents."
     source: "MCP.so top 10 video, #4"
 
@@ -98,7 +100,7 @@ items:
     catalog_id: chrome-devtools
     upstream_repo: https://github.com/ChromeDevTools/chrome-devtools-mcp
     license: BSD-3-Clause
-    stars: 64011
+    stars: 64122
     why: "Lets agents inspect and debug a live Chrome."
     source: "MCP.so top 10 video, #5"
 
@@ -108,7 +110,7 @@ items:
     status: wanted
     upstream_repo: https://github.com/oraios/serena
     license: "GPL-3.0-or-later (SolidLSP component: MIT)"
-    stars: 32406
+    stars: 32465
     why: "Semantic code search and editing, instead of reading file after file."
     source: "MCP.so top 10 video, #6"
 
@@ -130,7 +132,7 @@ items:
     catalog_id: supabase
     upstream_repo: https://github.com/supabase/mcp
     license: Apache-2.0
-    stars: 3067
+    stars: 3071
     why: "Manage Supabase databases and projects."
     source: "MCP.so top 10 video, #10"
 
@@ -151,10 +153,12 @@ items:
     name: HyperFrames
     kind: skill
     status: wanted
+    list: video-motion
+    command: "npx hyperframes"
     upstream_repo: https://github.com/heygen-com/hyperframes
     mcp_server: "https://mcp.heygen.com/mcp/hyperframes"
     license: Apache-2.0
-    stars: 111209
+    stars: 112496
     why: "Write HTML, render MP4. Edits own footage or creates video with an agent. By HeyGen."
     source: "12 video tools video, #1"
     caution: "Local use needs Node.js. Separate endpoint from the HeyGen connector."
@@ -163,10 +167,12 @@ items:
     name: Remotion
     kind: skill
     status: wanted
+    list: video-motion
+    command: "npx remotion"
     upstream_repo: https://github.com/remotion-dev/remotion
     skills_repo: https://github.com/remotion-dev/skills
     license: "Remotion License (source-available)"
-    stars: 80620
+    stars: 81061
     why: "Videos built from React components: captions, layouts, titles, zooms, sound."
     source: "12 video tools video, #2"
     caution: "Free for individuals and for-profits with up to 3 employees; larger companies need a company license."
@@ -178,7 +184,7 @@ items:
     upstream_repo: https://github.com/mirage-hq/Tesseract
     mcp_server: "https://mcp.mirage.app/mcp"
     license: "Unclear: GitHub detects no standard license"
-    stars: 446
+    stars: 460
     why: "Editing, motion graphics, 3D and sound in one local project. Runs on Windows."
     source: "12 video tools video, #3"
     caution: "Local editing is free; media generation and remote rendering need a paid plan. tesseract.dev is a different source, not confirmed as Mirage."
@@ -198,10 +204,12 @@ items:
     name: FFmpeg
     kind: cli
     status: wanted
+    list: video-motion
+    command: "ffmpeg"
     upstream_repo: https://github.com/FFmpeg/FFmpeg
     install_windows: "winget install -e --id Gyan.FFmpeg"
     license: "LGPL-2.1-or-later; GPL when built with GPL parts, as the Gyan full build is"
-    stars: 70028
+    stars: 70214
     why: "Convert, cut, mix and encode video and audio."
     source: "Requested by owner"
     note: "Already on this PC: 8.1.1 full build via winget (checked 2026-12-21). ffmpeg-skill builds on it."
@@ -210,9 +218,11 @@ items:
     name: Whisper
     kind: cli
     status: wanted
+    list: video-motion
+    command: "whisper"
     upstream_repo: https://github.com/openai/whisper
     license: MIT
-    stars: 115225
+    stars: 115376
     why: "Local speech-to-text: transcripts and subtitles."
     source: "Requested by owner"
     note: "Not found on PATH (checked 2026-12-21). Needs FFmpeg. Alternatives to compare: SYSTRAN/faster-whisper, ggml-org/whisper.cpp."
@@ -223,7 +233,7 @@ items:
     status: wanted
     upstream_repo: https://github.com/CloudAI-X/threejs-skills
     license: MIT
-    stars: 5473
+    stars: 5571
     why: "3D on the web: 13 skills for shaders, lighting, animation, loaders and React Three Fiber."
     source: "Claude suggestion, approved by owner"
 
@@ -243,7 +253,7 @@ items:
     upstream_repo: https://github.com/excalidraw/excalidraw-mcp
     mcp_server: "https://mcp.excalidraw.com"
     license: "MIT (stated in package.json; no LICENSE file)"
-    stars: 5777
+    stars: 5779
     why: "Hand-drawn style diagrams, drawn live in the chat."
     source: "Claude suggestion, approved by owner"
     caution: "The remote server receives the diagram content; use the local build for anything confidential."
@@ -254,6 +264,501 @@ items:
     status: wanted
     upstream_repo: https://github.com/greensock/gsap-skills
     license: MIT
-    stars: 20231
+    stars: 20343
     why: "Official skills for animating web pages and SVG with GSAP."
     source: "Claude suggestion, approved by owner"
+
+  - id: claude-code
+    name: Claude Code
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "claude"
+    upstream_repo: https://github.com/anthropics/claude-code
+    install_windows: "winget install -e --id Anthropic.ClaudeCode"
+    license: "Proprietary (Anthropic commercial terms)"
+    stars: 160183
+    why: "Coding agent in the terminal, with skills, hooks and MCP."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "Needs a paid Claude plan or API key."
+    note: "Already on this PC (checked 2026-12-23)."
+
+  - id: codex-cli
+    name: Codex CLI
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "codex"
+    upstream_repo: https://github.com/openai/codex
+    install_windows: "winget install -e --id OpenAI.Codex"
+    license: "Apache-2.0"
+    stars: 139750
+    why: "OpenAI's coding agent in the terminal."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "Needs a ChatGPT plan or API key."
+    note: "Already on this PC (checked 2026-12-23)."
+
+  - id: opencode
+    name: OpenCode
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "opencode"
+    upstream_repo: https://github.com/anomalyco/opencode
+    install_windows: "winget install -e --id Anomaly.OpenCode"
+    license: "MIT"
+    stars: 235470
+    why: "Open source coding agent that works with many model providers."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "Use 2.2.6 or later: earlier 2.x versions have a remote code execution flaw (advisory of 2026-12-12). The old npm package opencode-ai is still on 1.x."
+
+  - id: antigravity-cli
+    name: Antigravity CLI
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "agy"
+    upstream_repo: https://github.com/google-antigravity/antigravity-cli
+    install_windows: "winget install -e --id Google.AntigravityCLI"
+    license: "No licence file on GitHub; treat as proprietary"
+    stars: 3877
+    why: "Google's coding agent in the terminal."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "Replaces Gemini CLI, which stopped serving free and Google AI Pro/Ultra accounts on 2026-06-18."
+
+  - id: uv
+    name: uv
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "uv"
+    upstream_repo: https://github.com/astral-sh/uv
+    install_windows: "winget install -e --id astral-sh.uv"
+    license: "Apache-2.0 or MIT"
+    stars: 93674
+    why: "Python versions, packages and tools, fast."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    note: "Already on this PC (checked 2026-12-23)."
+
+  - id: ruff
+    name: Ruff
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "ruff"
+    upstream_repo: https://github.com/astral-sh/ruff
+    install_windows: "winget install -e --id astral-sh.ruff"
+    license: "MIT"
+    stars: 52153
+    why: "Python linter and formatter in one."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    note: "Already on this PC (checked 2026-12-23)."
+
+  - id: hf-cli
+    name: Hugging Face CLI
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "hf"
+    upstream_repo: https://github.com/huggingface/huggingface_hub
+    install_windows: "uv tool install hf"
+    license: "Apache-2.0"
+    stars: 4164
+    why: "Download and upload models and datasets, and run cloud jobs."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    note: "Already on this PC (checked 2026-12-23)."
+
+  - id: ollama
+    name: Ollama
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "ollama"
+    upstream_repo: https://github.com/ollama/ollama
+    install_windows: "winget install -e --id Ollama.Ollama"
+    license: "MIT"
+    stars: 191136
+    why: "Run open models on your own machine with one command."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    note: "Already on this PC (checked 2026-12-23)."
+
+  - id: llama-cpp
+    name: llama.cpp
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "llama"
+    upstream_repo: https://github.com/ggml-org/llama.cpp
+    install_windows: "winget install -e --id ggml.llamacpp"
+    license: "MIT"
+    stars: 140322
+    why: "Run and serve GGUF models with full control over the settings."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+
+  - id: vllm
+    name: vLLM
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "vllm"
+    upstream_repo: https://github.com/vllm-project/vllm
+    license: "Apache-2.0"
+    stars: 99383
+    why: "Serve open models fast to many users at once."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "No native Windows support: use WSL or Linux. Install there with: uv pip install vllm"
+
+  - id: llm
+    name: LLM
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "llm"
+    upstream_repo: https://github.com/simonw/llm
+    install_windows: "uv tool install llm"
+    license: "Apache-2.0"
+    stars: 12983
+    why: "Send prompts to almost any model from the shell and log the answers to SQLite."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+
+  - id: litellm
+    name: LiteLLM
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "litellm"
+    upstream_repo: https://github.com/BerriAI/litellm
+    install_windows: "uv tool install 'litellm[proxy]'"
+    license: "MIT, except the enterprise folder"
+    stars: 65579
+    why: "One gateway for 100+ model providers, with keys and budgets."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "Pin the version and keep the proxy on localhost. 1.82.7 and 1.82.8 on PyPI were malicious (2026-03-24), and critical proxy flaws were published on 2026-12-18; 1.115.0 is outside the affected ranges."
+
+  - id: promptfoo
+    name: promptfoo
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "promptfoo"
+    upstream_repo: https://github.com/promptfoo/promptfoo
+    install_windows: "npm install -g promptfoo"
+    license: "MIT"
+    stars: 28761
+    why: "Test and red-team prompts, agents and RAG from a config file."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "Now part of OpenAI; still open source."
+
+  - id: inspect-ai
+    name: Inspect
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "inspect"
+    upstream_repo: https://github.com/UKGovernmentBEIS/inspect_ai
+    install_windows: "uv tool install inspect-ai"
+    license: "MIT"
+    stars: 3613
+    why: "Model and agent evaluations, with 200+ ready-made evals. By the UK AI Security Institute."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+
+  - id: mcp-inspector
+    name: MCP Inspector
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "mcp-inspector"
+    upstream_repo: https://github.com/modelcontextprotocol/inspector
+    install_windows: "npm install -g @modelcontextprotocol/inspector"
+    license: "MIT, moving to Apache-2.0"
+    stars: 11545
+    why: "Test and debug MCP servers; --cli runs it without the web page."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "Use 2.12.0 or later: earlier 2.x versions let a hostile MCP server run code (advisory of 2026-10-21)."
+
+  - id: repomix
+    name: Repomix
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "repomix"
+    upstream_repo: https://github.com/yamadashy/repomix
+    install_windows: "npm install -g repomix"
+    license: "MIT"
+    stars: 30081
+    why: "Pack a whole repo into one file for a model to read."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "Check the output for secrets before you share it."
+
+  - id: markitdown
+    name: MarkItDown
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "markitdown"
+    upstream_repo: https://github.com/microsoft/markitdown
+    install_windows: "uv tool install 'markitdown[all]'"
+    license: "MIT"
+    stars: 203834
+    why: "Turn PDF, Word, Excel, PowerPoint and more into Markdown."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    note: "Already on this PC (checked 2026-12-23)."
+
+  - id: rtk
+    name: RTK
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "rtk"
+    upstream_repo: https://github.com/rtk-ai/rtk
+    install_windows: "winget install -e --id rtk-ai.rtk"
+    license: "Apache-2.0; one component is BUSL-1.1"
+    stars: 90872
+    why: "Shortens command output before the agent reads it, which saves context."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    caution: "It hooks into your agent and rewrites its shell commands. The savings figures are its own."
+
+  - id: ripgrep
+    name: ripgrep
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "rg"
+    upstream_repo: https://github.com/BurntSushi/ripgrep
+    install_windows: "winget install -e --id BurntSushi.ripgrep.MSVC"
+    license: "MIT or Unlicense"
+    stars: 71304
+    why: "Very fast code search."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+    note: "Already on this PC (checked 2026-12-23)."
+
+  - id: duckdb
+    name: DuckDB
+    kind: cli
+    status: wanted
+    list: ai-engineering
+    command: "duckdb"
+    upstream_repo: https://github.com/duckdb/duckdb
+    install_windows: "winget install -e --id DuckDB.cli"
+    license: "MIT"
+    stars: 44316
+    why: "SQL straight on CSV, JSON and Parquet files: logs, evals, datasets."
+    source: "Research 2026-12-23: top AI engineering CLIs"
+
+  - id: manim
+    name: Manim Community
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "manim"
+    upstream_repo: https://github.com/ManimCommunity/manim
+    install_windows: "uv tool install manim"
+    license: "MIT"
+    stars: 44746
+    why: "Explainer and maths animation written in Python."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "LaTeX is needed for formulas. A different project from 3b1b/manim."
+
+  - id: blender-cli
+    name: Blender (command line)
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "blender -b"
+    upstream_repo: https://github.com/blender/blender
+    install_windows: "winget install -e --id BlenderFoundation.Blender"
+    license: "GPL-3.0-or-later"
+    stars: 24215
+    why: "Render 3D scenes and animation from Python scripts, no window needed."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    note: "Already on this PC: 5.3, not on PATH (checked 2026-12-23). The Blender bridge in registry.yaml drives the open app instead."
+
+  - id: nexrender
+    name: nexrender
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "nexrender-cli"
+    upstream_repo: https://github.com/inlife/nexrender
+    install_windows: "npm install -g @nexrender/cli"
+    license: "MIT"
+    stars: 1868
+    why: "Fill After Effects templates with data and render them in bulk."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "Needs Adobe After Effects installed."
+
+  - id: vhs
+    name: VHS
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "vhs"
+    upstream_repo: https://github.com/charmbracelet/vhs
+    install_windows: "winget install -e --id charmbracelet.vhs"
+    license: "MIT"
+    stars: 21659
+    why: "Script a terminal demo and record it as GIF, MP4 or WebM."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "Needs FFmpeg and ttyd (winget: tsl0922.ttyd)."
+
+  - id: rhubarb
+    name: Rhubarb Lip Sync
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "rhubarb"
+    upstream_repo: https://github.com/DanielSWolf/rhubarb-lip-sync
+    license: "MIT"
+    stars: 2944
+    why: "Turns a voice recording into 2D mouth shapes for animation."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "No winget package: download the Windows zip from GitHub releases."
+
+  - id: yt-dlp
+    name: yt-dlp
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "yt-dlp"
+    upstream_repo: https://github.com/yt-dlp/yt-dlp
+    install_windows: "winget install -e --id yt-dlp.yt-dlp"
+    license: "Unlicense"
+    stars: 217678
+    why: "Download video, audio and subtitles from many sites."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "Only for material you have the right to use. Keep it updated: high-severity flaws were fixed in 2026.06.09 and 2026.07.04."
+
+  - id: auto-editor
+    name: auto-editor
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "auto-editor"
+    upstream_repo: https://github.com/WyattBlue/auto-editor
+    license: "Unlicense"
+    stars: 6567
+    why: "Cuts silence and dead time, and exports to Premiere, Resolve and Final Cut."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "The pip package is no longer the way to install the CLI: download the binary from GitHub releases."
+
+  - id: pyscenedetect
+    name: PySceneDetect
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "scenedetect"
+    upstream_repo: https://github.com/Breakthrough/PySceneDetect
+    install_windows: "uv tool install scenedetect"
+    license: "BSD-3-Clause"
+    stars: 5873
+    why: "Finds the cuts in a video and can split it into scenes."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "Splitting needs FFmpeg."
+
+  - id: mlt-melt
+    name: MLT (melt)
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "melt"
+    upstream_repo: https://github.com/mltframework/mlt
+    install_windows: "winget install -e --id Meltytech.Shotcut"
+    license: "LGPL-2.1; GPL parts"
+    stars: 1904
+    why: "Render multi-track edits from the shell; the engine behind Shotcut and Kdenlive."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "On Windows, melt comes with Shotcut, in its program folder."
+
+  - id: whisperx
+    name: WhisperX
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "whisperx"
+    upstream_repo: https://github.com/m-bain/whisperX
+    install_windows: "uv tool install whisperx"
+    license: "BSD-2-Clause"
+    stars: 27079
+    why: "Transcripts with word-level timing and speaker labels, for captions."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "Speaker labels need a Hugging Face token. Much faster with an NVIDIA GPU."
+
+  - id: ffsubsync
+    name: ffsubsync
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "ffsubsync"
+    upstream_repo: https://github.com/smacke/ffsubsync
+    install_windows: "uv tool install ffsubsync"
+    license: "MIT"
+    stars: 8006
+    why: "Shifts out-of-sync subtitles to match the video."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "Needs FFmpeg."
+
+  - id: handbrake-cli
+    name: HandBrake CLI
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "HandBrakeCLI"
+    upstream_repo: https://github.com/HandBrake/HandBrake
+    install_windows: "winget install -e --id HandBrake.HandBrake.CLI"
+    license: "GPL-2.0"
+    stars: 25509
+    why: "Convert and compress video with ready-made presets."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+
+  - id: ab-av1
+    name: ab-av1
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "ab-av1"
+    upstream_repo: https://github.com/alexheretic/ab-av1
+    license: "MIT"
+    stars: 1079
+    why: "Finds the AV1 setting that reaches a chosen quality, then encodes."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "No winget package: download ab-av1.exe from GitHub releases. Needs FFmpeg with SVT-AV1 and VMAF."
+
+  - id: video2x
+    name: Video2X
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "video2x"
+    upstream_repo: https://github.com/k4yt3x/video2x
+    license: "AGPL-3.0"
+    stars: 23241
+    why: "Upscales video and adds in-between frames with local models."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "Needs a Vulkan GPU. The latest release is from January 2025; installer on GitHub releases."
+
+  - id: gifski
+    name: gifski
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "gifski"
+    upstream_repo: https://github.com/ImageOptim/gifski
+    install_windows: "cargo install gifski"
+    license: "AGPL-3.0-or-later; commercial licence available"
+    stars: 5746
+    why: "High-quality GIFs from video frames."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
+    caution: "The winget package is the older 1.14.4; the current version, 1.34.0, is built with Rust."
+
+  - id: mediainfo
+    name: MediaInfo
+    kind: cli
+    status: wanted
+    list: video-motion
+    command: "mediainfo"
+    upstream_repo: https://github.com/MediaArea/MediaInfo
+    install_windows: "winget install -e --id MediaArea.MediaInfo"
+    license: "BSD-2-Clause"
+    stars: 2113
+    why: "Shows codec, bitrate, colour and audio details, also as JSON."
+    source: "Research 2026-12-23: 20 best video and motion CLIs"
