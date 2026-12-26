@@ -196,6 +196,19 @@ items:
       installs_last_week: 54679
       stars_per_week: 275
 
+  - id: fframes
+    name: fframes
+    kind: skill
+    status: testing
+    command: "cargo fframes"
+    upstream_repo: https://github.com/dmtrKovalenko/fframes
+    license: MIT
+    stars: 7829
+    why: "Finished videos from code: titles, captions, sound, clips and simple 3D. Exports quickly on this PC."
+    source: "Own find, 2026-12-26"
+    note: "Installed 2026-12-26 at 1.5.0 with LLVM and Rust 1.101. The skill is in one project only."
+    caution: "On Windows it needs LLVM and an FFmpeg 9.0 shared build. Changes quickly: pin the version."
+
   - id: tesseract
     name: Tesseract by Mirage
     kind: skill
